@@ -93,11 +93,32 @@ The tests cover the assignment's 10 test questions, greetings, fallback replies,
 
 ## Screenshots
 
-Add your own screenshots of the running app to the `screenshots/` folder and link them here, for example:
-
-```
+### Homepage
 ![Homepage](screenshots/01-homepage.png)
-```
+
+### Welcome message
+![Welcome message](screenshots/02-welcome-message.png)
+
+### Climate change
+![Climate change](screenshots/03-climate-change.png)
+
+### Water conservation
+![Water conservation](screenshots/04-water-conservation.png)
+
+### Plastic waste
+![Plastic waste](screenshots/05-plastic-waste.png)
+
+### Air pollution
+![Air pollution](screenshots/06-air-pollution.png)
+
+### Quick question buttons
+![Quick question buttons](screenshots/07-quick-buttons.png)
+
+### Fallback response
+![Fallback response](screenshots/08-fallback-response.png)
+
+### Complete conversation
+![Complete conversation](screenshots/09-complete-conversation.png)
 
 ## Limitations
 
@@ -111,4 +132,4 @@ Advanced NLP, multilingual support, voice interaction, a mobile app, more enviro
 
 ## Repository
 
-Add your GitHub repository link here after publishing.
+https://github.com/abrar082004-bot/EcoBot
