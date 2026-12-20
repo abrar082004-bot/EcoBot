@@ -1,0 +1,438 @@
+/* ==========================================================================
+   EcoBot – style.css
+   Green, clean, messaging-app look. Works on phones and computers.
+   ========================================================================== */
+
+:root {
+  --g900: #0f3d24;
+  --g800: #14532d;
+  --g700: #15803d;
+  --g600: #16a34a;
+  --g500: #22c55e;
+  --g200: #bbf7d0;
+  --g100: #dcfce7;
+  --g50:  #f0fdf4;
+  --ink:   #1b2a22;
+  --muted: #5f6f66;
+  --line:  #dbe7df;
+  --radius: 24px;
+  --shadow: 0 30px 60px -25px rgba(20, 83, 45, .45), 0 10px 24px -12px rgba(20, 83, 45, .25);
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 15%, rgba(134, 239, 172, .55), transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(74, 222, 128, .35), transparent 45%),
+    linear-gradient(160deg, #ecfdf3, #f7fef9 60%, #e6f7ec);
+  background-attachment: fixed;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.chat-card {
+  width: min(860px, 100%);
+  height: min(820px, calc(100vh - 48px));
+  height: min(820px, calc(100dvh - 48px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+.chat-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--g800), var(--g600));
+  overflow: hidden;
+}
+
+.chat-header::after {            /* soft decorative circle */
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .09);
+  pointer-events: none;
+}
+
+.logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .35);
+}
+
+.header-text { min-width: 0; flex: 1; }
+.header-text h1 { margin: 0; font-size: 1.3rem; letter-spacing: .2px; }
+.header-text p  { margin: 2px 0 0; font-size: .84rem; opacity: .92; }
+
+.status {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  font-size: .8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #86efac;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(134, 239, 172, .8); }
+  70%  { box-shadow: 0 0 0 8px rgba(134, 239, 172, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0); }
+}
+
+/* ---------- Conversation area ---------- */
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 20px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(187, 247, 208, .45), transparent 35%),
+    var(--g50);
+  scrollbar-width: thin;
+  scrollbar-color: var(--g200) transparent;
+}
+
+.msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  animation: pop .25s ease-out;
+}
+
+.msg.user { justify-content: flex-end; }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(20, 83, 45, .2);
+}
+
+.bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: min(78%, 580px);
+}
+
+.msg.user .bubble-wrap { align-items: flex-end; }
+
+.bubble {
+  padding: 12px 16px;
+  font-size: .97rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px -6px rgba(20, 83, 45, .35);
+}
+
+.msg.bot .bubble {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px 20px 20px 6px;
+}
+
+.msg.user .bubble {
+  color: #fff;
+  background: linear-gradient(135deg, var(--g600), var(--g700));
+  border-radius: 20px 20px 6px 20px;
+}
+
+.bubble.error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.bubble p { margin: 0 0 .6em; }
+.bubble p:last-child { margin-bottom: 0; }
+.bubble ul { margin: .35em 0 .2em; padding-left: 1.2em; }
+.bubble li { margin: .25em 0; }
+.bubble li::marker { color: var(--g600); }
+.bubble strong { color: var(--g800); }
+.msg.user .bubble strong { color: #fff; }
+
+.time {
+  padding: 0 6px;
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+/* ---------- Follow-up suggestion chips (under bot replies) ---------- */
+.followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.chip {
+  font: inherit;
+  font-size: .85rem;
+  padding: 7px 14px;
+  color: var(--g700);
+  background: #fff;
+  border: 1.5px solid var(--g500);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, color .15s, transform .1s;
+}
+
+.chip:hover  { background: var(--g100); }
+.chip:active { transform: scale(.97); }
+
+/* ---------- Typing indicator ---------- */
+.typing .bubble {
+  display: flex;
+  gap: 5px;
+  padding: 15px 18px;
+}
+
+.typing .bubble span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--g500);
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.typing .bubble span:nth-child(2) { animation-delay: .15s; }
+.typing .bubble span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}
+
+/* ---------- Quick question buttons ---------- */
+.quick {
+  padding: 10px 18px 4px;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.quick-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.quick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-buttons button {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  color: var(--g800);
+  background: var(--g100);
+  border: 1px solid var(--g200);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, transform .1s, box-shadow .15s;
+}
+
+.quick-buttons button:hover {
+  background: var(--g200);
+  box-shadow: 0 4px 10px -4px rgba(20, 83, 45, .4);
+}
+
+.quick-buttons button:active { transform: scale(.97); }
+
+/* While EcoBot is "typing", disable the suggestion buttons */
+.is-busy .quick-buttons button,
+.is-busy .chip {
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* ---------- Input bar ---------- */
+.input-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 6px;
+  background: #fff;
+}
+
+.input-bar input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;              /* 16px stops iPhones zooming in */
+  padding: 13px 18px;
+  color: var(--ink);
+  background: var(--g50);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+.input-bar input:focus {
+  background: #fff;
+  border-color: var(--g500);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, .18);
+}
+
+.icon-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform .1s, background .15s, color .15s, box-shadow .15s;
+}
+
+.icon-btn:active { transform: scale(.94); }
+
+.clear-btn:hover { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+
+.send-btn {
+  color: #fff;
+  border: none;
+  background: linear-gradient(135deg, var(--g500), var(--g700));
+  box-shadow: 0 8px 16px -8px rgba(21, 128, 61, .8);
+}
+
+.send-btn:hover    { box-shadow: 0 10px 20px -8px rgba(21, 128, 61, 1); }
+.send-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.input-bar.shake { animation: shake .35s; }
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.hint {
+  min-height: 1.1em;
+  margin: 2px 22px 0;
+  font-size: .78rem;
+  color: #b91c1c;
+}
+
+.footnote {
+  margin: 0;
+  padding: 2px 18px calc(10px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+/* ---------- Focus outlines for keyboard users ---------- */
+button:focus-visible {
+  outline: 3px solid rgba(34, 197, 94, .55);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile layout ---------- */
+@media (max-width: 600px) {
+  .app { padding: 0; }
+
+  .chat-card {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .chat-header { padding: 14px 16px; }
+  .logo        { width: 42px; height: 42px; }
+  .header-text h1 { font-size: 1.15rem; }
+  .header-text p  { font-size: .78rem; }
+  .status      { padding: 5px 10px; }
+
+  .chat-log    { padding: 16px 12px; gap: 14px; }
+  .bubble-wrap { max-width: 85%; }
+
+  /* Quick buttons become one swipeable row */
+  .quick { padding: 8px 12px 2px; }
+  .quick-buttons {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .quick-buttons::-webkit-scrollbar { display: none; }
+
+  .input-bar { padding: 8px 12px 4px; gap: 8px; }
+  .icon-btn  { width: 44px; height: 44px; }
+}
+
+@media (max-width: 380px) {
+  .status span:last-child { display: none; }   /* keep only the green dot */
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
